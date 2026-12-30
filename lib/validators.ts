@@ -52,3 +52,19 @@ export const gartenpflegeAnfrageSchema = z.object({
 })
 
 export type GartenpflegeAnfrageData = z.infer<typeof gartenpflegeAnfrageSchema>
+
+export const gewerbeAnfrageSchema = z.object({
+  unternehmen: z.string().min(2, 'Bitte geben Sie Ihr Unternehmen oder Ihre Hausverwaltung ein.'),
+  ansprechpartner: z.string().min(2, 'Bitte geben Sie Ihren Namen ein.'),
+  telefon: z.string().min(3, 'Bitte geben Sie Ihre Telefonnummer ein.'),
+  email: z.string().email('Bitte geben Sie eine gültige E-Mail-Adresse ein.'),
+  objektstandort: z.string().min(3, 'Bitte geben Sie PLZ und Ort ein.'),
+  objektart: z.string().optional(),
+  leistungen: z.array(z.string()).min(1, 'Bitte wählen Sie mindestens eine Leistung aus.'),
+  weitereInfos: z.string().optional(),
+  datenschutz: z.literal(true, {
+    error: 'Bitte stimmen Sie der Datenschutzerklärung zu.',
+  }),
+})
+
+export type GewerbeAnfrageData = z.infer<typeof gewerbeAnfrageSchema>

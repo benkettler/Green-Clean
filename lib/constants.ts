@@ -24,6 +24,7 @@ export const NAV_LINKS = [
     ],
   },
   { label: 'Winterdienst', href: '/leistungen/winterdienst' },
+  { label: 'Gewerbe & Hausverwaltungen', href: '/gewerbe-hausverwaltungen' },
 ]
 
 // ─── Hero Section (Startseite) ────────────────────────────────────────────────
