@@ -5,3 +5,15 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 RewriteCond %{HTTP_HOST} ^greenundclean\.com$ [NC]
 RewriteRule ^(.*)$ https://www.greenundclean.com/$1 [R=301,L]
+
+<IfModule mod_headers.c>
+  # HTML- und Feed-Dateien: nie zwischenspeichern, immer die aktuelle Version laden
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Next.js-Build-Dateien haben eindeutige, inhaltsbasierte Dateinamen und ändern sich nie nachträglich
+  <FilesMatch "\.(js|css|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

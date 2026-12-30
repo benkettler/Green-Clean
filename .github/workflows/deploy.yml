@@ -52,14 +52,29 @@ jobs:
 
           remote_base = '/greenundclean'
           local = Path('out')
-          for item in sorted(local.rglob('*')):
-              remote = remote_base + '/' + str(item.relative_to(local))
-              if item.is_dir():
-                  mkdir_p(sftp, remote)
-              else:
-                  mkdir_p(sftp, os.path.dirname(remote))
-                  sftp.put(str(item), remote)
-                  print(f'Uploaded: {remote}')
+          all_items = sorted(local.rglob('*'))
+
+          # Next.js-Build-Dateien (JS/CSS/Fonts) haben inhaltsbasierte Dateinamen
+          # und werden nie nachträglich verändert. Diese zuerst hochladen, damit
+          # neue HTML-Seiten nie auf eine Datei verweisen, die noch fehlt.
+          def is_asset(item):
+              return '_next' in item.relative_to(local).parts
+
+          assets = [i for i in all_items if is_asset(i)]
+          others = [i for i in all_items if not is_asset(i)]
+
+          def upload(items):
+              for item in items:
+                  remote = remote_base + '/' + str(item.relative_to(local))
+                  if item.is_dir():
+                      mkdir_p(sftp, remote)
+                  else:
+                      mkdir_p(sftp, os.path.dirname(remote))
+                      sftp.put(str(item), remote)
+                      print(f'Uploaded: {remote}')
+
+          upload(assets)
+          upload(others)
 
           sftp.close()
           transport.close()
