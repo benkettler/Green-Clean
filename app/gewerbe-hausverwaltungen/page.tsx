@@ -166,7 +166,7 @@ export default function GewerbeHausverwaltungenPage() {
       <section className="bg-green-50 py-8 sm:py-14">
         <div className="container-max px-4 sm:px-6 lg:px-8 max-w-2xl sm:text-center sm:mx-auto">
           <h1 className="text-h1 font-heading font-bold text-charcoal mb-3">
-            Gartenpflege für Gewerbe und Hausverwaltungen
+            Grünflächenpflege für Gewerbe und Hausverwaltungen
           </h1>
           <p className="text-body text-muted mb-3">
             Green & Clean ist Ihr regionaler Partner für professionelle Grünflächenpflege, Außenanlagenpflege und zuverlässigen Winterdienst in Mainz und Rheinhessen.
