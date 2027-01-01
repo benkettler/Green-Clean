@@ -212,7 +212,7 @@ export default function GewerbeHausverwaltungenPage() {
       </section>
 
       {/* Leistungsübersicht */}
-      <section className="section-padding bg-white">
+      <section id="leistungen" className="section-padding bg-white scroll-mt-20">
         <div className="container-max max-w-2xl lg:max-w-5xl">
           <h2 className="text-2xl font-bold text-charcoal mb-3 text-center">
             Professionelle Grünflächen- und Außenanlagenpflege
@@ -274,7 +274,7 @@ export default function GewerbeHausverwaltungenPage() {
       </section>
 
       {/* Jahrespflegeverträge */}
-      <section className="section-padding bg-green-800">
+      <section id="jahrespflege" className="section-padding bg-green-800 scroll-mt-20">
         <div className="container-max max-w-5xl">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div>
@@ -311,7 +311,7 @@ export default function GewerbeHausverwaltungenPage() {
       </section>
 
       {/* Warum Green & Clean */}
-      <section className="section-padding bg-white">
+      <section id="vorteile" className="section-padding bg-white scroll-mt-20">
         <div className="container-max max-w-2xl lg:max-w-5xl">
           <h2 className="text-2xl font-bold text-charcoal mb-3 text-center">
             Warum Green &amp; Clean?
@@ -363,7 +363,7 @@ export default function GewerbeHausverwaltungenPage() {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding bg-white pt-0">
+      <section id="faq" className="section-padding bg-white pt-0 scroll-mt-20">
         <div className="container-max">
           <h2 className="text-2xl font-bold text-charcoal mb-6 text-center">
             Häufige Fragen zur Gartenpflege für Gewerbe und Hausverwaltungen
